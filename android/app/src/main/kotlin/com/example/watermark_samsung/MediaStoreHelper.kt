@@ -368,12 +368,10 @@ class MediaStoreHelper(
                 var exifInterface: android.media.ExifInterface? = null
 
                 if (bytes != null && bytes.isNotEmpty()) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                        try {
-                            exifInterface = android.media.ExifInterface(ByteArrayInputStream(bytes))
-                        } catch (e: Exception) {
-                            Log.w(TAG_MEDIA, "ExifInterface from bytes failed: ${e.message}")
-                        }
+                    try {
+                        exifInterface = android.media.ExifInterface(ByteArrayInputStream(bytes))
+                    } catch (e: Exception) {
+                        Log.w(TAG_MEDIA, "ExifInterface from bytes failed: ${e.message}")
                     }
                 }
 
@@ -390,9 +388,7 @@ class MediaStoreHelper(
                         val uri = Uri.parse(uriStr)
                         val pfd = activity.contentResolver.openFileDescriptor(uri, "r")
                         if (pfd != null) {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                                exifInterface = android.media.ExifInterface(pfd.fileDescriptor)
-                            }
+                            exifInterface = android.media.ExifInterface(pfd.fileDescriptor)
                             pfd.close()
                         }
                     } catch (e: Exception) {
@@ -405,19 +401,17 @@ class MediaStoreHelper(
                     val model = exifInterface.getAttribute(android.media.ExifInterface.TAG_MODEL) ?: ""
                     val fNumber = exifInterface.getAttribute(android.media.ExifInterface.TAG_F_NUMBER) ?: ""
                     val focalLength = exifInterface.getAttribute(android.media.ExifInterface.TAG_FOCAL_LENGTH) ?: ""
-                    val focal35 = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                        exifInterface.getAttribute(android.media.ExifInterface.TAG_FOCAL_LENGTH_IN_35MM_FILM) ?: ""
-                    } else ""
+                    val focal35 = exifInterface.getAttribute(android.media.ExifInterface.TAG_FOCAL_LENGTH_IN_35MM_FILM) ?: ""
                     val exposureTime = exifInterface.getAttribute(android.media.ExifInterface.TAG_EXPOSURE_TIME) ?: ""
-                    val shutterSpeed = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) exifInterface.getAttribute(android.media.ExifInterface.TAG_SHUTTER_SPEED_VALUE) else null)
+                    val shutterSpeed = exifInterface.getAttribute(android.media.ExifInterface.TAG_SHUTTER_SPEED_VALUE)
                         ?: exifInterface.getAttribute("ShutterSpeedValue")
                         ?: ""
                     val iso = exifInterface.getAttribute(android.media.ExifInterface.TAG_ISO_SPEED_RATINGS)
                         ?: exifInterface.getAttribute("PhotographicSensitivity")
                         ?: exifInterface.getAttribute("ISO")
                         ?: ""
-                    val dateTime = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) exifInterface.getAttribute(android.media.ExifInterface.TAG_DATETIME_ORIGINAL) else null)
-                        ?: (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) exifInterface.getAttribute(android.media.ExifInterface.TAG_DATETIME_DIGITIZED) else null)
+                    val dateTime = exifInterface.getAttribute(android.media.ExifInterface.TAG_DATETIME_ORIGINAL)
+                        ?: exifInterface.getAttribute(android.media.ExifInterface.TAG_DATETIME_DIGITIZED)
                         ?: exifInterface.getAttribute(android.media.ExifInterface.TAG_DATETIME)
                         ?: ""
 

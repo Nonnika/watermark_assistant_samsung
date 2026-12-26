@@ -279,31 +279,29 @@ class UltraHdrEncoder(
                             val v = origExif.getAttribute(tag)
                             if (v != null) destExif.setAttribute(tag, v)
                         }
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                            val extendedTags = arrayOf(
-                                android.media.ExifInterface.TAG_DATETIME_ORIGINAL,
-                                android.media.ExifInterface.TAG_DATETIME_DIGITIZED,
-                                android.media.ExifInterface.TAG_FOCAL_LENGTH_IN_35MM_FILM,
-                                "OffsetTime",
-                                "OffsetTimeOriginal",
-                                "OffsetTimeDigitized",
-                                android.media.ExifInterface.TAG_SUBSEC_TIME,
-                                android.media.ExifInterface.TAG_SUBSEC_TIME_ORIGINAL,
-                                android.media.ExifInterface.TAG_SUBSEC_TIME_DIGITIZED,
-                                "ExposureProgram",
-                                "MeteringMode",
-                                "LensMake",
-                                "LensModel",
-                                "LensSpecification",
-                                "ShutterSpeedValue",
-                                "ApertureValue",
-                                "BrightnessValue",
-                                "ExposureBiasValue"
-                            )
-                            for (tag in extendedTags) {
-                                val v = origExif.getAttribute(tag)
-                                if (v != null) destExif.setAttribute(tag, v)
-                            }
+                        val extendedTags = arrayOf(
+                            android.media.ExifInterface.TAG_DATETIME_ORIGINAL,
+                            android.media.ExifInterface.TAG_DATETIME_DIGITIZED,
+                            android.media.ExifInterface.TAG_FOCAL_LENGTH_IN_35MM_FILM,
+                            "OffsetTime",
+                            "OffsetTimeOriginal",
+                            "OffsetTimeDigitized",
+                            android.media.ExifInterface.TAG_SUBSEC_TIME,
+                            android.media.ExifInterface.TAG_SUBSEC_TIME_ORIGINAL,
+                            android.media.ExifInterface.TAG_SUBSEC_TIME_DIGITIZED,
+                            "ExposureProgram",
+                            "MeteringMode",
+                            "LensMake",
+                            "LensModel",
+                            "LensSpecification",
+                            "ShutterSpeedValue",
+                            "ApertureValue",
+                            "BrightnessValue",
+                            "ExposureBiasValue"
+                        )
+                        for (tag in extendedTags) {
+                            val v = origExif.getAttribute(tag)
+                            if (v != null) destExif.setAttribute(tag, v)
                         }
                         // 像素已在 Canvas 中归一化为正向，重置 Orientation 为 1 (正常朝向)
                         destExif.setAttribute(android.media.ExifInterface.TAG_ORIENTATION, "1")

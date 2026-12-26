@@ -122,15 +122,14 @@ class _ExportBottomSheetState extends State<ExportBottomSheet> {
             originalBytes: item.bytes,
             originalPath: item.path,
             quality: _jpgQuality,
-            preserveMotionPhoto: _preserveMotion && _format == 'jpg',
-            watermarkMotionVideo: _watermarkMotionVideo && _preserveMotion && _format == 'jpg',
+            preserveMotionPhoto: _preserveMotion,
+            watermarkMotionVideo: _watermarkMotionVideo && _preserveMotion,
             knownIsUltraHdr: item.isUltraHdr,
             knownIsMotionPhoto: item.isMotionPhoto,
             knownMotionInfo: item.motionVideoBytes == null
                 ? null
                 : MotionVideoInfo(
                     videoBytes: item.motionVideoBytes!,
-                    offset: 0,
                     length: item.motionVideoLength ?? item.motionVideoBytes!.length,
                     presentationTimestampUs: item.motionTimestampUs ?? 0,
                   ),

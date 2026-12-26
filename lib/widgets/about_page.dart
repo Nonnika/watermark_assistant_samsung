@@ -187,96 +187,80 @@ class AboutPage extends StatelessWidget {
   }
 
   void _showAppDetailsDialog(BuildContext context) {
-    BlurredDialogHelper.showBlurredDialog(
-      context: context,
-      builder: (ctx) {
-        return ClipRRect(
-          borderRadius: BorderRadius.circular(28),
-          child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 25, sigmaY: 25),
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: const Color(0x662C2C36), // 暗色半透明毛玻璃底板
-                borderRadius: BorderRadius.circular(28),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.35),
-                    blurRadius: 24,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Padding(
-                    padding: EdgeInsets.fromLTRB(24, 26, 24, 22),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          '本次更新',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                            letterSpacing: -0.2,
-                          ),
-                        ),
-                        SizedBox(height: 12),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            '1. 适配高通 Adreno GPU\n2. 重构主页\n3. 修改了默认 PNG 水印\n4. 删除了 PNG 导出选项，以后不再支持\n5. 支持水印嵌入动图',
-                            textAlign: TextAlign.left,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              color: Color(0xFFE5E5EA),
-                              height: 1.6,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Expanded(
-                          child: OneUIPressable(
-                            onTap: () => Navigator.pop(ctx),
-                            child: Container(
-                              height: 48,
-                              alignment: Alignment.center,
-                              child: const Text(
-                                '确定',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFFFFD600),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+    _showInfoDialog(
+      context,
+      content: const Padding(
+        padding: EdgeInsets.fromLTRB(24, 26, 24, 22),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '本次更新',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+                letterSpacing: -0.2,
               ),
             ),
-          ),
-        );
-      },
+            SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                '1. 适配高通 Adreno GPU\n2. 重构主页\n3. 修改了默认 PNG 水印\n4. 删除了 PNG 导出选项，以后不再支持\n5. 支持水印嵌入动图',
+                textAlign: TextAlign.left,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xFFE5E5EA),
+                  height: 1.6,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   void _showTermsDialog(BuildContext context) {
+    _showInfoDialog(
+      context,
+      content: const Padding(
+        padding: EdgeInsets.fromLTRB(24, 26, 24, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '条款与条件',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+                letterSpacing: -0.2,
+              ),
+            ),
+            SizedBox(height: 10),
+            Text(
+              '本应用所有水印合成与图像/视频渲染均在您的设备本地完成，不会将您的任何照片、EXIF 隐私或地理位置上传至任何远程服务器。请安心使用。',
+              textAlign: TextAlign.left,
+              style: TextStyle(
+                fontSize: 14.5,
+                fontWeight: FontWeight.w400,
+                color: Color(0xFFE5E5EA),
+                height: 1.45,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 展示统一的暗色毛玻璃提示弹窗与底部「确定」按钮
+  void _showInfoDialog(BuildContext context, {required Widget content}) {
     BlurredDialogHelper.showBlurredDialog(
       context: context,
       builder: (ctx) {
@@ -300,38 +284,11 @@ class AboutPage extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.fromLTRB(24, 26, 24, 16),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          '条款与条件',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                            letterSpacing: -0.2,
-                          ),
-                        ),
-                        SizedBox(height: 10),
-                        Text(
-                          '本应用所有水印合成与图像/视频渲染均在您的设备本地完成，不会将您的任何照片、EXIF 隐私或地理位置上传至任何远程服务器。请安心使用。',
-                          textAlign: TextAlign.left,
-                          style: TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w400,
-                            color: Color(0xFFE5E5EA),
-                            height: 1.45,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  content,
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         Expanded(
                           child: OneUIPressable(

@@ -48,7 +48,7 @@ class FloatingControls extends StatelessWidget {
         duration: const Duration(milliseconds: 140),
         child: showProgressBar
             ? _buildSnapseedProgressBar()
-            : _buildActiveSlimPanel(context),
+            : _buildActiveSlimPanel(),
       ),
     );
   }
@@ -91,18 +91,18 @@ class FloatingControls extends StatelessWidget {
     );
   }
 
-  Widget _buildActiveSlimPanel(BuildContext context) {
+  Widget _buildActiveSlimPanel() {
     Widget content;
     switch (activeToolIndex) {
       case 0:
-        content = _buildSourceStrip(context);
+        content = _buildSourceStrip();
         break;
       case 1:
-        content = _buildPositionStrip(context);
+        content = _buildPositionStrip();
         break;
       case 2:
       default:
-        content = _buildEffectsStrip(context);
+        content = _buildEffectsStrip();
         break;
     }
 
@@ -130,7 +130,7 @@ class FloatingControls extends StatelessWidget {
   }
 
   /// 选项卡 0: 水印来源单行横条 (深灰胶囊)
-  Widget _buildSourceStrip(BuildContext context) {
+  Widget _buildSourceStrip() {
     return Row(
       key: const ValueKey('slim_floating_source'),
       children: [
@@ -206,7 +206,7 @@ class FloatingControls extends StatelessWidget {
   }
 
   /// 选项卡 1: 坐标 Snapseed 提示与重置
-  Widget _buildPositionStrip(BuildContext context) {
+  Widget _buildPositionStrip() {
     return Row(
       key: const ValueKey('slim_floating_pos'),
       children: [
@@ -256,7 +256,7 @@ class FloatingControls extends StatelessWidget {
   }
 
   /// 选项卡 2: 尺寸与特效 (深灰胶囊，浅灰选中)
-  Widget _buildEffectsStrip(BuildContext context) {
+  Widget _buildEffectsStrip() {
     return Row(
       key: const ValueKey('slim_floating_fx'),
       children: [

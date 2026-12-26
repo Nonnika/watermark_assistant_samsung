@@ -152,7 +152,7 @@ class PresetManageDialog {
   }
 }
 
-/// 预设列表抽屉：在 State 中持有列表数据，删除后原地更新，避免 FutureBuilder 重建时闪空
+/// 预设列表抽屉：在 State 中持有列表数据，删除后原地更新，避免重新加载时闪空
 class _PresetListSheet extends StatefulWidget {
   final Function(SavedPreset preset) onApplyPreset;
 

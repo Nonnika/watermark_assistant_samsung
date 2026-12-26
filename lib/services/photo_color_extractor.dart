@@ -82,27 +82,6 @@ class PhotoColorExtractor {
     }
   }
 
-  /// 从图片字节流中提取 8 个主要/代表性色调（带缓存）。
-  /// 注意：内部会同步解码整张图片，仅供非 UI 关键路径（如测试）使用。
-  static List<Color> extractPaletteFromBytes(Uint8List? bytes) {
-    if (bytes == null || bytes.isEmpty) return [];
-
-    final cacheKey = _contentHash(bytes);
-    final cached = _cache[cacheKey];
-    if (cached != null) return cached;
-
-    try {
-      final rgbList = _decodeAndExtractRgb(bytes);
-      final palette = <Color>[
-        for (final rgb in rgbList) Color.fromARGB(255, rgb[0], rgb[1], rgb[2]),
-      ];
-      _store(cacheKey, palette);
-      return palette;
-    } catch (_) {
-      return [];
-    }
-  }
-
   /// 在任意 isolate 中可执行的纯函数：解码、降采样并返回 RGB 列表
   static List<List<int>> _decodeAndExtractRgb(Uint8List bytes) {
     final decoded = img.decodeImage(bytes);

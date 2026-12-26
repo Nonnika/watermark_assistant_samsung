@@ -13,8 +13,6 @@ class UltraHdrMetadata {
   final double offsetHdr;
   final double hdrCapacityMin;
   final double hdrCapacityMax;
-  final bool baseRenditionIsHdr;
-  final String rawXmp;
 
   const UltraHdrMetadata({
     this.gainMapMin = 0.0,
@@ -24,8 +22,6 @@ class UltraHdrMetadata {
     this.offsetHdr = 0.015625,
     this.hdrCapacityMin = 0.0,
     this.hdrCapacityMax = 2.0,
-    this.baseRenditionIsHdr = false,
-    this.rawXmp = '',
   });
 }
 
@@ -234,7 +230,6 @@ class UltraHdrDetector {
       offsetHdr: getDoubleVal(['OffsetHDR', 'HDRGainMapOffsetHDR'], 0.015625),
       hdrCapacityMin: getDoubleVal(['HDRCapacityMin'], 0.0),
       hdrCapacityMax: getDoubleVal(['HDRCapacityMax'], finalMaxG),
-      rawXmp: strSample,
     );
   }
 }

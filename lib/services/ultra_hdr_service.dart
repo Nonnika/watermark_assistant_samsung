@@ -1,24 +1,14 @@
 import 'dart:typed_data';
 import 'ultra_hdr/ultra_hdr_composer.dart';
 import 'ultra_hdr/ultra_hdr_detector.dart';
-import 'ultra_hdr/ultra_hdr_display.dart';
 
 export 'ultra_hdr/ultra_hdr_detector.dart' show UltraHdrMetadata;
 
-/// Ultra HDR 能力门面：屏幕显示状态（[UltraHdrDisplay]）、图像检测与
-/// Gainmap 提取（[UltraHdrDetector]）、XMP/MPF 构建与合成（[UltraHdrComposer]）
-/// 的统一对外出口，保持既有 `UltraHdrService.xxx` 调用点不变。
+/// Ultra HDR 能力门面：图像检测与 Gainmap 提取（[UltraHdrDetector]）、
+/// XMP/MPF 构建与合成（[UltraHdrComposer]）的统一对外出口，
+/// 保持既有 `UltraHdrService.xxx` 调用点不变。
 class UltraHdrService {
   UltraHdrService._();
-
-  /// 检查当前设备屏幕是否支持硬件级 HDR / Ultra HDR 显示
-  static Future<bool> isHdrDisplaySupported() => UltraHdrDisplay.isHdrDisplaySupported();
-
-  /// 获取当前屏幕的 HDR/SDR 动态亮度提升比例
-  static Future<double> getHdrSdrRatio() => UltraHdrDisplay.getHdrSdrRatio();
-
-  /// 动态启用/关闭窗口级 Ultra HDR 显示色彩模式 (COLOR_MODE_HDR)
-  static Future<bool> setHdrDisplayMode(bool enable) => UltraHdrDisplay.setHdrDisplayMode(enable);
 
   /// 异步全方位检测是否为 Ultra HDR 图像 (优先请求 Android 14+ 系统级底层 Gainmap 解码器)
   static Future<bool> checkIsUltraHdr(Uint8List bytes) => UltraHdrDetector.checkIsUltraHdr(bytes);

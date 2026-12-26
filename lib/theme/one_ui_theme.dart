@@ -7,7 +7,6 @@ class OneUITheme {
 
   // Galaxy 标志性蓝色与辅助色
   static const Color primaryBlue = Color(0xFF0381FE);
-  static const Color primaryBlueDark = Color(0xFF0066D6);
   static const Color primaryBlueLight = Color(0xFFE8F3FF);
 
   // 浅色模式颜色
@@ -16,7 +15,6 @@ class OneUITheme {
   static const Color lightCardSubtle = Color(0xFFF7F8FA);
   static const Color lightTextPrimary = Color(0xFF1E1E24);
   static const Color lightTextSecondary = Color(0xFF8E8E93);
-  static const Color lightDivider = Color(0xFFECEEF2);
 
   // 深色模式颜色
   static const Color darkBackground = Color(0xFF000000);
@@ -24,27 +22,38 @@ class OneUITheme {
   static const Color darkCardSubtle = Color(0xFF2C2C2E);
   static const Color darkTextPrimary = Color(0xFFFFFFFF);
   static const Color darkTextSecondary = Color(0xFF98989F);
-  static const Color darkDivider = Color(0xFF2C2C2E);
 
   // OneUI 标志性圆角 (24dp ~ 28dp squircle)
   static const double cardRadius = 24.0;
   static const double buttonRadius = 28.0;
-  static const double smallRadius = 14.0;
 
   static BorderRadius get cardBorderRadius => BorderRadius.circular(cardRadius);
   static BorderRadius get pillBorderRadius =>
       BorderRadius.circular(buttonRadius);
-  static BorderRadius get smallBorderRadius =>
-      BorderRadius.circular(smallRadius);
 
-  // OneUI 阴影
-  static List<BoxShadow> get softShadow => [
-    BoxShadow(
-      color: Colors.black.withValues(alpha: 0.04),
-      blurRadius: 16,
-      offset: const Offset(0, 4),
+  static const PageTransitionsTheme _pageTransitionsTheme = PageTransitionsTheme(
+    builders: {
+      // Android：参与系统预测性返回手势。非手势路径（按钮 push/pop 及下层页联动）
+      // 回退为 FadeForwards 转场，其垫底色默认取 colorScheme.surface（浅色主题下是
+      // 纯白），暗色页面切换会闪白——必须显式指定贴近应用画布的 fallbackColor。
+      TargetPlatform.android: PredictiveBackPageTransitionsBuilder(
+        fallbackColor: landingBackground,
+      ),
+      TargetPlatform.iOS: ZoomPageTransitionsBuilder(),
+      TargetPlatform.macOS: ZoomPageTransitionsBuilder(),
+    },
+  );
+
+  static final FilledButtonThemeData _filledButtonTheme = FilledButtonThemeData(
+    style: FilledButton.styleFrom(
+      backgroundColor: primaryBlue,
+      foregroundColor: Colors.white,
+      elevation: 0,
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+      shape: RoundedRectangleBorder(borderRadius: pillBorderRadius),
+      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
     ),
-  ];
+  );
 
   static ThemeData lightTheme() {
     return ThemeData(
@@ -86,16 +95,7 @@ class OneUITheme {
         trackHeight: 8.0,
         thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 10.0),
       ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          backgroundColor: primaryBlue,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: pillBorderRadius),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
-      ),
+      filledButtonTheme: _filledButtonTheme,
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: lightCardBg,
         surfaceTintColor: Colors.transparent,
@@ -103,18 +103,7 @@ class OneUITheme {
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
       ),
-      pageTransitionsTheme: const PageTransitionsTheme(
-        builders: {
-          // Android：参与系统预测性返回手势。非手势路径（按钮 push/pop 及下层页联动）
-          // 回退为 FadeForwards 转场，其垫底色默认取 colorScheme.surface（浅色主题下是
-          // 纯白），暗色页面切换会闪白——必须显式指定贴近应用画布的 fallbackColor。
-          TargetPlatform.android: PredictiveBackPageTransitionsBuilder(
-            fallbackColor: landingBackground,
-          ),
-          TargetPlatform.iOS: ZoomPageTransitionsBuilder(),
-          TargetPlatform.macOS: ZoomPageTransitionsBuilder(),
-        },
-      ),
+      pageTransitionsTheme: _pageTransitionsTheme,
     );
   }
 
@@ -158,16 +147,7 @@ class OneUITheme {
         trackHeight: 8.0,
         thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 10.0),
       ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          backgroundColor: primaryBlue,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: pillBorderRadius),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
-      ),
+      filledButtonTheme: _filledButtonTheme,
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: darkCardBg,
         surfaceTintColor: Colors.transparent,
@@ -175,18 +155,7 @@ class OneUITheme {
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
       ),
-      pageTransitionsTheme: const PageTransitionsTheme(
-        builders: {
-          // Android：参与系统预测性返回手势。非手势路径（按钮 push/pop 及下层页联动）
-          // 回退为 FadeForwards 转场，其垫底色默认取 colorScheme.surface（浅色主题下是
-          // 纯白），暗色页面切换会闪白——必须显式指定贴近应用画布的 fallbackColor。
-          TargetPlatform.android: PredictiveBackPageTransitionsBuilder(
-            fallbackColor: landingBackground,
-          ),
-          TargetPlatform.iOS: ZoomPageTransitionsBuilder(),
-          TargetPlatform.macOS: ZoomPageTransitionsBuilder(),
-        },
-      ),
+      pageTransitionsTheme: _pageTransitionsTheme,
     );
   }
 }

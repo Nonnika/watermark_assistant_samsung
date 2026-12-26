@@ -6,8 +6,6 @@ import java.io.RandomAccessFile
 
 /** 动态照片字节级编解码：Samsung SEF/SEFT 结构解析与构建、MP4 头校验、XMP APP1 注入 */
 object SefTrailerCodec {
-    private const val TAG = "UltraHDR"
-
     fun parseSamsungSefNative(bytes: ByteArray): Pair<Int, Int>? {
         val len = bytes.size
         if (len < 40) return null
@@ -38,7 +36,7 @@ object SefTrailerCodec {
                     ((bytes[sefhAbs + 11].toInt() and 0xFF) shl 24)
             val entryCount = count.coerceIn(1, 32)
 
-            val entries = mutableListOf<Pair<Int, Int>>() // (negOffset, entryOffset)
+            val entries = mutableListOf<Int>() // negOffset
             for (i in 0 until entryCount) {
                 val entryOffset = sefhAbs + 12 + (i * 12)
                 if (entryOffset + 12 > len) break
@@ -49,12 +47,11 @@ object SefTrailerCodec {
                         ((bytes[entryOffset + 7].toInt() and 0xFF) shl 24)
 
                 if (negativeOffset in 1..sefhAbs) {
-                    entries.add(Pair(negativeOffset, entryOffset))
+                    entries.add(negativeOffset)
                 }
             }
 
-            for (entry in entries) {
-                val negativeOffset = entry.first
+            for (negativeOffset in entries) {
                 val fieldStart = sefhAbs - negativeOffset
                 val mp4Start = fieldStart + 24
 
@@ -63,7 +60,7 @@ object SefTrailerCodec {
                         bytes[mp4Start + 6] == 0x79.toByte() && bytes[mp4Start + 7] == 0x70.toByte()
                     ) {
                         // 找到下一个较小 negativeOffset 的 entry (即物理上紧随其后的字段)，计算精确结尾
-                        val nextSmallerNeg = entries.map { it.first }.filter { it < negativeOffset }.maxOrNull() ?: 0
+                        val nextSmallerNeg = entries.filter { it < negativeOffset }.maxOrNull() ?: 0
                         val videoEnd = if (nextSmallerNeg > 0) sefhAbs - nextSmallerNeg else sefhAbs
                         return Pair(mp4Start, videoEnd)
                     }

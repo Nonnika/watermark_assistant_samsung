@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'one_ui_pressable.dart';
 import '../models/watermark_config.dart';
-import '../services/app_strings.dart';
 
 /// 64dp 纯图标底部工具栏 (黄色焦点高亮，无大阴影，直接使用纯黑界面背景)
 class PureIconBottomBar extends StatelessWidget {
@@ -24,16 +23,16 @@ class PureIconBottomBar extends StatelessWidget {
     const inactiveColor = Color(0xFF8E8E93); // 未选中灰白
 
     final toolIcons = watermarkType == WatermarkType.frame
-        ? [
-            {'icon': Icons.branding_watermark_rounded, 'tooltip': AppStrings.toolBrandLogo},
-            {'icon': Icons.palette_rounded, 'tooltip': AppStrings.toolFrameColor},
-            {'icon': Icons.crop_free_rounded, 'tooltip': AppStrings.toolFrameParams},
-            {'icon': Icons.camera_alt_rounded, 'tooltip': AppStrings.toolExifParams},
+        ? const [
+            Icons.branding_watermark_rounded,
+            Icons.palette_rounded,
+            Icons.crop_free_rounded,
+            Icons.camera_alt_rounded,
           ]
-        : [
-            {'icon': Icons.folder_open_rounded, 'tooltip': AppStrings.toolPngLibrary},
-            {'icon': Icons.grid_view_rounded, 'tooltip': AppStrings.toolPngPosition},
-            {'icon': Icons.auto_awesome_rounded, 'tooltip': AppStrings.toolPngEffects},
+        : const [
+            Icons.folder_open_rounded,
+            Icons.grid_view_rounded,
+            Icons.auto_awesome_rounded,
           ];
 
     return Container(
@@ -46,7 +45,6 @@ class PureIconBottomBar extends StatelessWidget {
           // 工具项 (黄色焦点，无水波纹，动态缩放)
           ...List.generate(toolIcons.length, (idx) {
             final isSelected = activeToolIndex == idx;
-            final item = toolIcons[idx];
 
             return OneUIPressable(
               onTap: () => onToolSelected(idx),
@@ -60,7 +58,7 @@ class PureIconBottomBar extends StatelessWidget {
                     return Transform.scale(
                       scale: scale,
                       child: Icon(
-                        item['icon'] as IconData,
+                        toolIcons[idx],
                         size: 22,
                         color: isSelected ? activeYellow : inactiveColor,
                       ),

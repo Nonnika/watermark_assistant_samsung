@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 /// 各类图像容器（JPEG APP1、WebP EXIF、PNG eXIf、HEIC/ISOBMFF、TIFF/DNG）
-/// 中 TIFF EXIF 数据块的提取，以及 Orientation 方向标签的读取与归一化
+/// 中 TIFF EXIF 数据块的提取，以及 Orientation 方向标签的归一化
 class TiffContainerExtractor {
   TiffContainerExtractor._();
 
@@ -129,71 +129,6 @@ class TiffContainerExtractor {
 
     // 1. 深度特征特征扫描 (扫描 Exif 签名与 II*/MM* TIFF 标头)
     return _scanTiffHeader(bytes);
-  }
-
-  /// 获取原始图片 EXIF 中的 Orientation 方向值 (1~8, 默认 1)
-  static int getExifOrientation(Uint8List bytes) {
-    if (bytes.length < 14) return 1;
-
-    int tiffStart = 0;
-    // 如果是 JPEG, 扫描寻找 APP1 EXIF 段
-    if (bytes[0] == 0xFF && bytes[1] == 0xD8) {
-      int offset = 2;
-      while (offset + 4 < bytes.length) {
-        if (bytes[offset] != 0xFF) break;
-        final marker = bytes[offset + 1];
-        if (marker == 0xDA || marker == 0xD9) break;
-        final len = (bytes[offset + 2] << 8) | bytes[offset + 3];
-        if (marker == 0xE1 && offset + 10 <= bytes.length) {
-          final header = bytes.sublist(offset + 4, offset + 10);
-          if (header[0] == 0x45 && header[1] == 0x78 && header[2] == 0x69 && header[3] == 0x66) {
-            tiffStart = offset + 10;
-            break;
-          }
-        }
-        offset += 2 + len;
-      }
-    } else if (bytes.length >= 10 && bytes[0] == 0xFF && bytes[1] == 0xE1) {
-      if (bytes[4] == 0x45 && bytes[5] == 0x78 && bytes[6] == 0x69 && bytes[7] == 0x66) {
-        tiffStart = 10;
-      }
-    }
-
-    if (tiffStart + 8 > bytes.length) return 1;
-
-    final isLe = bytes[tiffStart] == 0x49 && bytes[tiffStart + 1] == 0x49;
-    final isBe = bytes[tiffStart] == 0x4D && bytes[tiffStart + 1] == 0x4D;
-    if (!isLe && !isBe) return 1;
-
-    int r16(int p) => isLe
-        ? (bytes[p] | (bytes[p + 1] << 8))
-        : ((bytes[p] << 8) | bytes[p + 1]);
-    int r32(int p) => isLe
-        ? (bytes[p] | (bytes[p + 1] << 8) | (bytes[p + 2] << 16) | (bytes[p + 3] << 24))
-        : ((bytes[p] << 24) | (bytes[p + 1] << 16) | (bytes[p + 2] << 8) | bytes[p + 3]);
-
-    try {
-      final ifd0Offset = r32(tiffStart + 4);
-      if (ifd0Offset < 8 || tiffStart + ifd0Offset + 2 > bytes.length) return 1;
-
-      final numEntries = r16(tiffStart + ifd0Offset);
-      int tagPos = tiffStart + ifd0Offset + 2;
-
-      for (int i = 0; i < numEntries; i++) {
-        if (tagPos + 12 > bytes.length) break;
-        final tagId = r16(tagPos);
-        if (tagId == 0x0112) { // Orientation Tag
-          final orientation = r16(tagPos + 8);
-          if (orientation >= 1 && orientation <= 8) {
-            return orientation;
-          }
-          break;
-        }
-        tagPos += 12;
-      }
-    } catch (_) {}
-
-    return 1;
   }
 
   /// 将 APP1 EXIF 段或 TIFF 结构中的 Orientation 旋转标签重置为 1 (正常朝向)，

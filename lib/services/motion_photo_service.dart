@@ -27,9 +27,6 @@ class MotionPhotoService {
   /// 检查图像字节流是否为真实的动态照片 (Motion Photo)
   static bool isMotionPhoto(Uint8List bytes) => MotionPhotoParser.isMotionPhoto(bytes);
 
-  /// 搜索 MP4 视频流在整个图像字节流中的起始偏移位置 (支持 JPEG 与 HEIC)
-  static int findMp4Offset(Uint8List bytes) => MotionPhotoParser.findMp4Offset(bytes);
-
   /// 从动态照片中精确提取纯净 MP4 视频流 (支持 Android 原生高效提取与 Dart 兜底)
   static Future<MotionVideoInfo?> extractMotionVideoAsync(
     Uint8List bytes, {

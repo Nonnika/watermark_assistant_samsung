@@ -14,6 +14,11 @@ import 'package:watermark_samsung/widgets/home_screen.dart';
 import 'package:watermark_samsung/widgets/splash_screen.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const channel = MethodChannel('com.example.watermark_samsung/ultra_hdr');
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+
   testWidgets('Watermark Assistant App launches with animated splash screen and transitions to Home', (WidgetTester tester) async {
     // Set system locale to zh for test
     tester.platformDispatcher.localeTestValue = const Locale('zh', 'CN');
@@ -152,8 +157,8 @@ void main() {
     addTearDown(() => DevicePhotoService.debugOverrideIsAndroid = null);
 
     // 1. Mock channel returning permission = true
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('com.example.watermark_samsung/ultra_hdr'),
+    messenger.setMockMethodCallHandler(
+      channel,
       (MethodCall methodCall) async {
         if (methodCall.method == 'checkStoragePermission') return true;
         if (methodCall.method == 'requestStoragePermission') return true;
@@ -176,8 +181,8 @@ void main() {
     expect(find.text('刷新'), findsOneWidget);
 
     // 2. Mock channel returning permission = false
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('com.example.watermark_samsung/ultra_hdr'),
+    messenger.setMockMethodCallHandler(
+      channel,
       (MethodCall methodCall) async {
         if (methodCall.method == 'checkStoragePermission') return false;
         if (methodCall.method == 'requestStoragePermission') return true;
@@ -202,9 +207,6 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     // Reset handler
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('com.example.watermark_samsung/ultra_hdr'),
-      null,
-    );
+    messenger.setMockMethodCallHandler(channel, null);
   });
 }

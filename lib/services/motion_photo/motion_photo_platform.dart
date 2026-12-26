@@ -47,7 +47,6 @@ class MotionPhotoPlatform {
           if (vBytes != null && vBytes.isNotEmpty) {
             return MotionVideoInfo(
               videoBytes: vBytes,
-              offset: (res['offset'] as num?)?.toInt() ?? 0,
               length: (res['length'] as num?)?.toInt() ?? vBytes.length,
               presentationTimestampUs: (res['presentationTimestampUs'] as num?)?.toInt() ?? 0,
             );

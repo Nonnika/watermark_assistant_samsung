@@ -47,12 +47,12 @@ class FrameControls extends StatelessWidget {
                 paramValue: adjustingParamValue,
                 progress: adjustingProgress,
               )
-            : _buildActiveSlimPanel(context),
+            : _buildActiveSlimPanel(),
       ),
     );
   }
 
-  Widget _buildActiveSlimPanel(BuildContext context) {
+  Widget _buildActiveSlimPanel() {
     Widget content;
     switch (activeToolIndex) {
       case 0:

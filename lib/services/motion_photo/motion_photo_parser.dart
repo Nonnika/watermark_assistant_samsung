@@ -5,13 +5,11 @@ import 'dart:typed_data';
 /// 动态照片内嵌视频信息
 class MotionVideoInfo {
   final Uint8List videoBytes;
-  final int offset;
   final int length;
   final int presentationTimestampUs;
 
   const MotionVideoInfo({
     required this.videoBytes,
-    required this.offset,
     required this.length,
     this.presentationTimestampUs = 0,
   });
@@ -272,7 +270,6 @@ class MotionPhotoParser {
 
     return MotionVideoInfo(
       videoBytes: videoBytes,
-      offset: offset,
       length: videoBytes.length,
       presentationTimestampUs: timestampUs,
     );

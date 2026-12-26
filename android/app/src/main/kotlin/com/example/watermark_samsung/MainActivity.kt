@@ -165,29 +165,6 @@ class MainActivity : FlutterActivity() {
                         result.success(false)
                     }
                 }
-                "isUltraHdrSupported" -> {
-                    result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-                }
-                "isHdrDisplaySupported" -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        result.success(display?.isHdr == true)
-                    } else {
-                        result.success(false)
-                    }
-                }
-                "getHdrSdrRatio" -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                        val ratio = display?.hdrSdrRatio ?: 1.0f
-                        result.success(ratio.toDouble())
-                    } else {
-                        result.success(1.0)
-                    }
-                }
-                "setHdrDisplayMode" -> {
-                    val enable = call.argument<Boolean>("enable") ?: true
-                    enableHdrMode(enable)
-                    result.success(true)
-                }
                 "hasGainmap" -> ultraHdrEncoder.hasGainmap(call, result)
                 "getUltraHdrGainmap" -> ultraHdrEncoder.getUltraHdrGainmap(call, result)
                 "processUltraHdrImage" -> ultraHdrEncoder.processUltraHdrImage(call, result)

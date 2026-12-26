@@ -20,15 +20,7 @@ class BlurredDialogHelper {
       barrierLabel: 'BlurredDialog',
       barrierColor: Colors.transparent,
       transitionDuration: duration,
-      // pageBuilder 仅在打开时执行构建一次，杜绝动画每一帧重复重建控件树导致的严重掉帧
-      pageBuilder: (ctx, anim, secondaryAnim) {
-        return RepaintBoundary(
-          child: Material(
-            color: Colors.transparent,
-            child: builder(ctx),
-          ),
-        );
-      },
+      pageBuilder: (ctx, anim, secondaryAnim) => _buildPage(ctx, builder),
       transitionBuilder: (ctx, animation, secondaryAnimation, child) {
         final curved = CurvedAnimation(
           parent: animation,
@@ -98,14 +90,7 @@ class BlurredDialogHelper {
       barrierLabel: 'BlurredBottomSheet',
       barrierColor: Colors.transparent,
       transitionDuration: duration,
-      pageBuilder: (ctx, anim, secondaryAnim) {
-        return RepaintBoundary(
-          child: Material(
-            color: Colors.transparent,
-            child: builder(ctx),
-          ),
-        );
-      },
+      pageBuilder: (ctx, anim, secondaryAnim) => _buildPage(ctx, builder),
       transitionBuilder: (ctx, animation, secondaryAnimation, child) {
         final curved = CurvedAnimation(
           parent: animation,
@@ -147,6 +132,16 @@ class BlurredDialogHelper {
           ],
         );
       },
+    );
+  }
+
+  /// pageBuilder 仅在打开时执行构建一次，杜绝动画每一帧重复重建控件树导致的严重掉帧
+  static Widget _buildPage(BuildContext ctx, WidgetBuilder builder) {
+    return RepaintBoundary(
+      child: Material(
+        color: Colors.transparent,
+        child: builder(ctx),
+      ),
     );
   }
 }

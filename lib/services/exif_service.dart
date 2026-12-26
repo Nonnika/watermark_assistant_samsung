@@ -32,11 +32,6 @@ class ExifService {
     return TiffContainerExtractor.extractTiffBytes(bytes);
   }
 
-  /// 获取原始图片 EXIF 中的 Orientation 方向值 (1~8, 默认 1)
-  static int getExifOrientation(Uint8List bytes) {
-    return TiffContainerExtractor.getExifOrientation(bytes);
-  }
-
   /// 将 APP1 EXIF 段或 TIFF 结构中的 Orientation 旋转标签重置为 1 (正常朝向)
   static Uint8List normalizeExifOrientation(Uint8List app1OrTiffBytes) {
     return TiffContainerExtractor.normalizeExifOrientation(app1OrTiffBytes);
@@ -45,21 +40,6 @@ class ExifService {
   /// 从 JPEG 字节流中直接提取完整的 APP1 EXIF 数据段
   static Uint8List? extractApp1ExifSegment(Uint8List bytes) {
     return ExifInjector.extractApp1ExifSegment(bytes);
-  }
-
-  /// 将纯 TIFF EXIF 字节封装为标准的 JPEG APP1 EXIF 数据段
-  static Uint8List createJpegApp1ExifSegment(Uint8List tiffBytes) {
-    return ExifInjector.createJpegApp1ExifSegment(tiffBytes);
-  }
-
-  /// 将 APP1 EXIF 数据段安全注入到导出的 JPEG 图片流中 (紧随 SOI 之后)
-  static Uint8List injectExifToJpeg(Uint8List jpegBytes, Uint8List app1Segment) {
-    return ExifInjector.injectExifToJpeg(jpegBytes, app1Segment);
-  }
-
-  /// 将 EXIF TIFF 字节封装为 PNG eXIf chunk 注入到导出的 PNG 图片流中
-  static Uint8List injectExifToPng(Uint8List pngBytes, Uint8List tiffBytes) {
-    return ExifInjector.injectExifToPng(pngBytes, tiffBytes);
   }
 
   /// 从原图字节中提取 EXIF 并完整写回合成导出的图片中 (支持 JPG 与 PNG)
@@ -74,7 +54,4 @@ class ExifService {
       format: format,
     );
   }
-
-  /// 标准 CRC-32 计算 (IEEE 802.3 多项式 0xEDB88320)
-  static int calculateCrc32(List<int> bytes) => ExifInjector.calculateCrc32(bytes);
 }

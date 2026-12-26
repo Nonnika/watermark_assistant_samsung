@@ -100,7 +100,6 @@ class RuntimeGuard {
   bool previousSessionCrashed = false;
   bool oomRecoveryActive = false;
 
-  final thermalStatus = ValueNotifier<int>(0);
   final degradedMode = ValueNotifier<bool>(false);
 
   bool _inboundBound = false;
@@ -159,7 +158,6 @@ class RuntimeGuard {
         previousSessionCrashed = state['previousSessionCrashed'] == true;
         oomRecoveryActive = state['oomRecoveryActive'] == true;
         final thermal = (state['thermalStatus'] as num?)?.toInt() ?? 0;
-        thermalStatus.value = thermal;
         _thermalDegradeActive = thermal >= _kThermalDegradeThreshold;
       }
     } catch (_) {
@@ -192,7 +190,6 @@ class RuntimeGuard {
   }
 
   void _onThermalStatusChanged(int status) {
-    thermalStatus.value = status;
     // 迟滞区间 (LIGHT~MODERATE 之间) 维持原状态，避免边界抖动反复扩缩容。
     final shouldDegrade = _thermalDegradeActive
         ? status > _kThermalRestoreThreshold

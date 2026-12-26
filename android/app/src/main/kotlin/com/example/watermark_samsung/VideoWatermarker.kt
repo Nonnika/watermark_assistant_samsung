@@ -15,7 +15,6 @@ import android.media.MediaFormat
 import android.media.MediaMetadataRetriever
 import android.media.MediaMuxer
 import android.os.Build
-import android.os.Process
 import android.os.SystemClock
 import android.util.Log
 import io.flutter.plugin.common.MethodCall
@@ -182,13 +181,9 @@ class VideoWatermarker(
                 setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
                 setInteger(MediaFormat.KEY_FRAME_RATE, 30)
                 setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    setInteger(MediaFormat.KEY_PRIORITY, 0)
-                    setInteger(MediaFormat.KEY_COMPLEXITY, 1)
-                }
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                    setInteger(MediaFormat.KEY_BITRATE_MODE, MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_VBR)
-                }
+                setInteger(MediaFormat.KEY_PRIORITY, 0)
+                setInteger(MediaFormat.KEY_COMPLEXITY, 1)
+                setInteger(MediaFormat.KEY_BITRATE_MODE, MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_VBR)
                 try {
                     setInteger("vendor.qti-ext-enc-low-latency.enable", 1)
                 } catch (_: Throwable) {}
@@ -373,11 +368,7 @@ class VideoWatermarker(
     /** 查找高通骁龙专有硬件视频编码器 (如 c2.qti.avc.encoder / OMX.qcom.video.encoder.avc) */
     private fun findQualcommEncoder(mimeType: String): String? {
         try {
-            val codecInfos = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
-            } else {
-                emptyArray()
-            }
+            val codecInfos = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
             for (codecInfo in codecInfos) {
                 if (!codecInfo.isEncoder) continue
                 val name = codecInfo.name.lowercase()

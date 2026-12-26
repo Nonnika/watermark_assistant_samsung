@@ -3,16 +3,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'exif_info.dart';
 
-enum FrameStyle {
-  classicWhite, // 经典极简纯白
-  obsidianDark, // 曜石质感黑
-  polaroid,     // 复古拍立得大底
-}
-
 class FrameWatermarkConfig {
-  final FrameStyle style;
   final Color backgroundColor;
-  final Color textColor;
   final double paddingRatio;   // 四周边距比例 (0.0 ~ 0.12)
   final double bottomBarRatio; // 底部参数栏高度比例 (0.08 ~ 0.35)
   final double logoScale;      // Logo 大小比例 (0.4 ~ 2.2, 默认 1.0)
@@ -28,15 +20,12 @@ class FrameWatermarkConfig {
   final bool isLogoInverted;   // 用户添加的 Logo 是否反色
   final ExifInfo exifInfo;
   final bool showParameters;
-  final bool showDate;
   final bool roundedCorners;
   final bool isBlurredBg;      // 是否使用图片压暗高斯模糊作为相框背景
   final bool isPaperTextureBg; // 是否使用米黄色模仿纸张纹理效果
 
   const FrameWatermarkConfig({
-    this.style = FrameStyle.classicWhite,
     this.backgroundColor = Colors.white,
-    this.textColor = const Color(0xFF1E1E24),
     this.paddingRatio = 0.035,
     this.bottomBarRatio = 0.13,
     this.logoScale = 1.0,
@@ -52,7 +41,6 @@ class FrameWatermarkConfig {
     this.isLogoInverted = false,
     this.exifInfo = const ExifInfo(),
     this.showParameters = true,
-    this.showDate = true,
     this.roundedCorners = false,
     this.isBlurredBg = false,
     this.isPaperTextureBg = false,
@@ -62,9 +50,7 @@ class FrameWatermarkConfig {
   double get effectiveShadowOpacity => shadowOpacity > 0 ? shadowOpacity : (isBlurredBg || isPaperTextureBg ? 0.42 : 0.0);
 
   FrameWatermarkConfig copyWith({
-    FrameStyle? style,
     Color? backgroundColor,
-    Color? textColor,
     double? paddingRatio,
     double? bottomBarRatio,
     double? logoScale,
@@ -80,7 +66,6 @@ class FrameWatermarkConfig {
     bool? isLogoInverted,
     ExifInfo? exifInfo,
     bool? showParameters,
-    bool? showDate,
     bool? roundedCorners,
     bool? isBlurredBg,
     bool? isPaperTextureBg,
@@ -90,9 +75,7 @@ class FrameWatermarkConfig {
     final isBuiltin = !newLogoId.startsWith('custom_');
 
     return FrameWatermarkConfig(
-      style: style ?? this.style,
       backgroundColor: backgroundColor ?? this.backgroundColor,
-      textColor: textColor ?? this.textColor,
       paddingRatio: paddingRatio ?? this.paddingRatio,
       bottomBarRatio: bottomBarRatio ?? this.bottomBarRatio,
       logoScale: logoScale ?? this.logoScale,
@@ -114,7 +97,6 @@ class FrameWatermarkConfig {
           : (isLogoInverted ?? this.isLogoInverted),
       exifInfo: exifInfo ?? this.exifInfo,
       showParameters: showParameters ?? this.showParameters,
-      showDate: showDate ?? this.showDate,
       roundedCorners: roundedCorners ?? (cornerRadius != null ? (cornerRadius > 0) : this.roundedCorners),
       isBlurredBg: isBlurredBg ?? this.isBlurredBg,
       isPaperTextureBg: isPaperTextureBg ?? this.isPaperTextureBg,
@@ -125,9 +107,7 @@ class FrameWatermarkConfig {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is FrameWatermarkConfig &&
-        other.style == style &&
         other.backgroundColor == backgroundColor &&
-        other.textColor == textColor &&
         other.paddingRatio == paddingRatio &&
         other.bottomBarRatio == bottomBarRatio &&
         other.logoScale == logoScale &&
@@ -143,7 +123,6 @@ class FrameWatermarkConfig {
         other.isLogoInverted == isLogoInverted &&
         other.exifInfo == exifInfo &&
         other.showParameters == showParameters &&
-        other.showDate == showDate &&
         other.roundedCorners == roundedCorners &&
         other.isBlurredBg == isBlurredBg &&
         other.isPaperTextureBg == isPaperTextureBg;
@@ -151,9 +130,7 @@ class FrameWatermarkConfig {
 
   @override
   int get hashCode => Object.hashAll([
-        style,
         backgroundColor,
-        textColor,
         paddingRatio,
         bottomBarRatio,
         logoScale,
@@ -169,7 +146,6 @@ class FrameWatermarkConfig {
         isLogoInverted,
         exifInfo,
         showParameters,
-        showDate,
         roundedCorners,
         isBlurredBg,
         isPaperTextureBg,

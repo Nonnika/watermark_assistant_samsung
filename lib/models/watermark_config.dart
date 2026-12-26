@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 enum WatermarkType {
   frame, // 第一种：边框型 EXIF 水印
   floatingPng, // 第二种：浮动 PNG 水印
@@ -21,58 +19,6 @@ enum WatermarkPosition {
   bottomCenter,
   bottomRight,
   custom,
-}
-
-extension WatermarkPositionExt on WatermarkPosition {
-  String get label {
-    switch (this) {
-      case WatermarkPosition.topLeft:
-        return '左上';
-      case WatermarkPosition.topCenter:
-        return '中上';
-      case WatermarkPosition.topRight:
-        return '右上';
-      case WatermarkPosition.centerLeft:
-        return '左中';
-      case WatermarkPosition.center:
-        return '正中';
-      case WatermarkPosition.centerRight:
-        return '右中';
-      case WatermarkPosition.bottomLeft:
-        return '左下';
-      case WatermarkPosition.bottomCenter:
-        return '中下';
-      case WatermarkPosition.bottomRight:
-        return '右下';
-      case WatermarkPosition.custom:
-        return '自定义';
-    }
-  }
-
-  Alignment get alignment {
-    switch (this) {
-      case WatermarkPosition.topLeft:
-        return Alignment.topLeft;
-      case WatermarkPosition.topCenter:
-        return Alignment.topCenter;
-      case WatermarkPosition.topRight:
-        return Alignment.topRight;
-      case WatermarkPosition.centerLeft:
-        return Alignment.centerLeft;
-      case WatermarkPosition.center:
-        return Alignment.center;
-      case WatermarkPosition.centerRight:
-        return Alignment.centerRight;
-      case WatermarkPosition.bottomLeft:
-        return Alignment.bottomLeft;
-      case WatermarkPosition.bottomCenter:
-        return Alignment.bottomCenter;
-      case WatermarkPosition.bottomRight:
-        return Alignment.bottomRight;
-      case WatermarkPosition.custom:
-        return Alignment.center;
-    }
-  }
 }
 
 class WatermarkConfig {

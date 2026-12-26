@@ -17,10 +17,6 @@ import 'ultra_hdr_service.dart';
 
 /// 水印核心处理器：负责图片预解码、Canvas 水印合成与全分辨率文件导出
 class WatermarkProcessor {
-  // RGB 反色滤镜矩阵 (保持 Alpha 透明度不变)
-  static const ColorFilter invertColorFilter =
-      FloatingPngRenderer.invertColorFilter;
-
   /// 将原始图片字节安全解码为 ui.Image (支持限制预览纹理最大边长，防止多张大图 OOM 闪退)
   static Future<ui.Image> decodeImageFromBytes(
     Uint8List bytes, {
